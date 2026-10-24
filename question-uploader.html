@@ -1530,10 +1530,43 @@ function normalizeQuestionJsonPayload(raw){
   if(Array.isArray(parsed)) return parsed;
   if(parsed&&Array.isArray(parsed.rows)) return parsed.rows;
   if(parsed&&Array.isArray(parsed.data)) return parsed.data;
+  // Accept the nested papers[].questions[] format exported by CMA question-paper JSON.
+  if(parsed&&Array.isArray(parsed.papers)){
+    const rows=[];
+    parsed.papers.forEach((paper,paperIndex)=>{
+      const qs=Array.isArray(paper.questions)?paper.questions:[];
+      qs.forEach((q,i)=>{
+        const options=detectMcqOptions(q);
+        const rawAnswer=q.correctAnswer??q.answer??"";
+        let answer=rawAnswer;
+        if(typeof answer==="string"){
+          const a=answer.trim().toUpperCase();
+          if(/^[A-F]$/.test(a)) answer=a.charCodeAt(0)-65;
+          else if(/^\\d+$/.test(a)) answer=Number(a);
+        }
+        const existing=String(q.html||q.questionHtml||q.qHtml||"").trim();
+        const questionText=String(q.question||"").trim();
+        const html=existing||("<p>"+questionText.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\\n/g,"<br>")+"</p>"+(options.length?("<ol type=\"A\">"+options.map(o=>"<li>"+String(o).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</li>").join("")+"</ol>"):""));
+        rows.push({
+          ...q,
+          type:"mcq",
+          source:"bank",
+          group:q.group||paper.group||parsed.group||"",
+          subject:q.subject||paper.subject||parsed.subject||"",
+          chapter:q.chapter||q.chapterName||q.topic||"",
+          attempt:q.attempt||paper.attempt||parsed.attempt||"",
+          q:q.q||q.id||q.questionNumber||q.questionNo||String(i+1),
+          html,
+          options,
+          answer,
+          sort:q.sort==null?i+1:q.sort
+        });
+      });
+    });
+    if(!rows.length) throw Error("The papers[] array was found, but it contains no questions[].");
+    return rows;
+  }
   if(parsed&&Array.isArray(parsed.questions)){
-    // Accept the CMA question-paper JSON format as well as the uploader's flat format.
-    // Paper metadata is copied into every question. MCQ options are normalized from
-    // arrays, optionA/optionB-style fields, or an ordered-list HTML fallback.
     const escHtml=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     const questionToHtml=q=>{
       const existing=String(q.html||q.questionHtml||q.qHtml||"").trim();
@@ -1546,9 +1579,18 @@ function normalizeQuestionJsonPayload(raw){
     };
     return parsed.questions.map((q,i)=>{
       const opts=detectMcqOptions(q);
+      let answer=q.answer??q.correctAnswer??"";
+      if(typeof answer==="string"){
+        const a=answer.trim().toUpperCase();
+        if(/^[A-F]$/.test(a)) answer=a.charCodeAt(0)-65;
+        else if(/^\\d+$/.test(a)) answer=Number(a);
+      }
       return {
         ...q,
+        type:q.type||"mcq",
+        source:q.source||"bank",
         options:opts.length?opts:q.options,
+        answer,
         group:q.group||parsed.group||"",
         subject:q.subject||parsed.subject||"",
         chapter:q.chapter||q.chapterName||q.topic||"",
@@ -1560,7 +1602,7 @@ function normalizeQuestionJsonPayload(raw){
       };
     });
   }
-  throw Error("JSON must be a non-empty array, or an object containing rows[], questions[] or data[], or a CMA question-paper object containing questions[].");
+  throw Error("JSON must be a non-empty array, or an object containing rows[], questions[], papers[].questions[] or data[].");
 }
 async function applySolutionArray(arr){
  if(!Array.isArray(arr)||!arr.length)throw Error("Solution JSON must be a non-empty array.");
