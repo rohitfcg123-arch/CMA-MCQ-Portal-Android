@@ -78,3 +78,19 @@ body{background:#edf3fa;color:#102746}
  .hero-art .laptop>b{font-size:12px}
  .hero-art .laptop p{font-size:9px;margin:8px 0}
 }
+
+/* Header rebuilt around the complete supplied CMA Zone wordmark */
+.topbar{height:104px;padding:12px 30px;display:flex;align-items:center;gap:24px;background:#fff;color:#082b55;border-bottom:1px solid #e3edf7;border-radius:0;box-shadow:0 4px 18px rgba(8,43,85,.07)}
+.topbar .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#eef5fc;color:#082b55;font-size:24px}
+.topbar .icon:hover{background:#dfedfb}
+.brand{display:flex;align-items:center;min-width:0;flex:none}
+.brand-logo{display:block;width:300px;height:78px;object-fit:contain;filter:none}
+.actions{margin-left:auto;display:flex;align-items:center;gap:14px}
+.avatar{width:42px;height:42px;background:#e8f3ff;color:#082b55;border:1px solid #c8def4;font-size:15px}
+@media(max-width:760px){
+ .topbar{height:76px;padding:8px 12px;gap:10px}
+ .topbar .icon{width:36px;height:36px;font-size:20px;border-radius:10px}
+ .brand-logo{width:min(220px,54vw);height:58px}
+ .actions{gap:8px}
+ .avatar{width:34px;height:34px;font-size:13px}
+}
