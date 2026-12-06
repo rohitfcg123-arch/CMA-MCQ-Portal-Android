@@ -60,3 +60,21 @@ body{background:#edf3fa;color:#102746}
  .preparation,.stats,.exam{margin-left:12px;margin-right:12px}
  .quick{margin-left:12px;margin-right:12px}
 }
+
+
+/* Hero illustration: complete CMA course pathway */
+.hero-art .books{bottom:12px;left:0;display:flex;flex-direction:column;gap:7px}
+.hero-art .books b{display:block;width:174px;padding:11px 13px 11px 18px;border-radius:3px 9px 9px 3px;color:#fff;font-size:13px;letter-spacing:.45px;text-shadow:0 1px 2px #071b35aa;box-shadow:0 5px 9px #071b3544;border-left:7px solid #d6eaff}
+.hero-art .books .book-foundation{background:linear-gradient(100deg,#0b376b,#176bb0);border-bottom:4px solid #83bce9}
+.hero-art .books .book-inter{background:linear-gradient(100deg,#0b2c55,#087b9e);border-bottom:4px solid #63c4dc}
+.hero-art .books .book-final{background:linear-gradient(100deg,#14264b,#3152a0);border-bottom:4px solid #f2bd52}
+.hero-art .laptop{width:270px;height:174px;padding:17px 18px;border-radius:13px;background:linear-gradient(145deg,#fff,#edf6ff)}
+.hero-art .laptop>b{display:block;font-size:14px;color:#0b376b;max-width:185px;line-height:1.25}
+.hero-art .laptop p{font-size:11px;color:#31516f;margin:9px 0}
+@media(max-width:760px){
+ .hero-art .books{left:-2px;bottom:12px;gap:5px}
+ .hero-art .books b{width:145px;padding:8px 9px 8px 12px;font-size:10px}
+ .hero-art .laptop{width:220px;height:155px;padding:14px}
+ .hero-art .laptop>b{font-size:12px}
+ .hero-art .laptop p{font-size:9px;margin:8px 0}
+}
