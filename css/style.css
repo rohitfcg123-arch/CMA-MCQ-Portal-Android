@@ -20,3 +20,43 @@
  .topbar .icon{width:36px;height:36px;font-size:19px}
  .avatar{width:35px;height:35px}
 }
+
+
+/* CMA Zone visual identity: navy, electric blue and clean white */
+:root{--navy:#082b55;--gold:#f5bd45;--ink:#102746;--shadow:0 8px 28px rgba(8,43,85,.09)}
+body{background:#edf3fa;color:#102746}
+.app{background:#f7faff}
+.topbar{height:98px;padding:15px 34px;background:linear-gradient(105deg,#06254b 0%,#0b3b72 58%,#0874cf 100%);border-radius:0;box-shadow:0 8px 24px rgba(4,35,72,.16)}
+.brand{gap:11px}
+.brand-logo{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 3px 7px #001b3a55)}
+.brand-copy b{font-size:28px;letter-spacing:-1px}
+.brand-copy em{color:#55b5ff}
+.brand-copy small{color:#d8eaff;letter-spacing:1.55px}
+.hero{margin:20px 24px 24px;min-height:265px;border-radius:24px;padding:34px 4.5%;background:linear-gradient(112deg,#062b59 0%,#0757a3 60%,#168be8 100%);box-shadow:0 14px 34px rgba(4,55,105,.17)}
+.hero-copy small{color:#c5e4ff;letter-spacing:1.8px}
+.hero h1{letter-spacing:-1.3px}
+.hero h1 span{color:#71c2ff}
+.hero p{color:#e3f1ff}
+.hero i{background:#42aaff}
+.hero-art{filter:drop-shadow(0 12px 18px #001d3b35)}
+.laptop{border-color:#082b55;box-shadow:0 12px 22px #001d3b55}
+.shortcuts{margin-top:25px}
+.tile{background:#fff;border:1px solid #e4edf7;border-radius:18px;box-shadow:0 5px 18px rgba(12,54,99,.07);transition:transform .18s,box-shadow .18s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(12,54,99,.12)}
+.tile b{color:#0875cf}
+.preparation,.stat,.subjects a{border:1px solid #e5edf6;box-shadow:0 5px 18px rgba(12,54,99,.06)}
+.primary{background:linear-gradient(100deg,#0875cf,#064b91);box-shadow:0 5px 12px #0755a326}
+.exam{background:linear-gradient(105deg,#082b55,#075da9 70%,#168be8)}
+.bottom{background:linear-gradient(105deg,#06254b,#0b3b72);border-radius:18px 18px 0 0}
+.bottom .active{color:#6bc0ff}
+@media(max-width:760px){
+ .topbar{height:78px;padding:9px 13px}
+ .brand-logo{width:48px;height:48px}
+ .brand-copy b{font-size:22px}
+ .brand-copy small{font-size:7px;letter-spacing:1.1px}
+ .hero{margin:14px 12px 18px;min-height:205px;border-radius:19px;padding:22px 17px}
+ .hero h1{font-size:26px}
+ .shortcuts{margin:14px 12px}
+ .preparation,.stats,.exam{margin-left:12px;margin-right:12px}
+ .quick{margin-left:12px;margin-right:12px}
+}
