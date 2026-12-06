@@ -1,12 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#082b55"><title>CMA Zone | Home</title><link rel="stylesheet" href="css/style.css"></head>
-<body><div class="app">
-<header class="topbar"><button class="icon" id="menu" aria-label="Menu">☰</button><a class="brand" href="#" aria-label="CMA Zone home"><img class="brand-logo" src="assets/cma-zone-logo.svg" alt="CMA Zone — Learn, Practice, Revise, Crack"></a><div class="actions"><button class="icon" id="bell" aria-label="Notifications">♧</button><button class="avatar" id="profile">R</button></div></header>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082b55"><meta name="description" content="CMA Zone — Learn, Practice, Revise, Crack">
+<title>CMA Zone | Home</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <button class="icon menu-btn" id="menu" aria-label="Open menu">☰</button>
+  <a class="brand" href="#" aria-label="CMA Zone home"><img class="brand-logo" src="assets/cma-zone-logo.svg" alt="CMA Zone — Learn, Practice, Revise, Crack"></a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a class="selected" href="#"><span>⌂</span>Home</a><a href="#practice"><span>◎</span>Practice</a><a href="#study"><span>▣</span>Study</a><a href="#tracker"><span>▥</span>Tracker</a><a href="#tools"><span>▦</span>More</a>
+  </nav>
+  <div class="actions"><button class="icon notification" id="bell" aria-label="Notifications">♧<i></i></button><button class="avatar" id="profile" aria-label="Profile">R</button></div>
+</header>
 <main>
-<section class="hero"><div class="hero-copy"><small>YOUR CMA PREPARATION PARTNER</small><h1>MCQ &amp; Subjective<br><span>Practice Portal</span></h1><p>Practice · Revise · Analyse · Crack CMA</p><i></i></div><div class="hero-art"><div class="books" aria-label="CMA Foundation, Inter and Final books"><b class="book-foundation">CMA FOUNDATION</b><b class="book-inter">CMA INTER</b><b class="book-final">CMA FINAL</b></div><div class="laptop"><strong>✓</strong><b>Your CMA Success Plan</b><p>✓ Learn concepts clearly</p><p>✓ Practice chapter-wise</p><p>✓ Revise and track progress</p></div></div></section>
-<section class="shortcuts"><a class="tile blue" href="#mcq"><b>◎</b>MCQ<br>Practice</a><a class="tile violet" href="#subjective"><b>▤</b>Subjective<br>Practice</a><a class="tile pink" href="#pyq"><b>▦</b>PYQ</a><a class="tile green" href="#mock"><b>▣</b>Mock Test</a><a class="tile yellow" href="#bank"><b>◇</b>Question<br>Bank</a><a class="tile sky" href="#material"><b>▱</b>Study<br>Material</a></section>
-<section class="preparation"><div class="ring"><b>42%</b></div><div class="prep-copy"><h2>My Preparation</h2><b>CMA Final – Group 3</b><p>Syllabus Completed: <strong>42%</strong> (4 / 10 Chapters)</p></div><button class="primary" data-message="Continue Study">▶ Continue Study</button></section>
-<section class="stats"><article class="stat blue"><b>?</b><div><strong>1,250+</strong><small>Total Questions</small></div></article><article class="stat green"><b>✓</b><div><strong>820+</strong><small>MCQs</small></div></article><article class="stat violet"><b>▤</b><div><strong>430+</strong><small>Subjective</small></div></article><article class="stat pink"><b>▥</b><div><strong>85%</strong><small>Avg. Accuracy</small></div></article></section>
-<section class="exam"><span class="calendar">▦</span><div class="exam-copy"><strong>CMA Final – December 2026</strong><small>Exam on 10 Dec 2026</small></div><div class="countdown"><div><b id="days">--</b><small>Days</small></div><div><b id="hours">--</b><small>Hours</small></div><div><b id="mins">--</b><small>Mins</small></div></div></section>
-<section class="quick"><div class="heading"><h2>Quick Access</h2><a href="#subjects">View All ›</a></div><div class="subjects"><a href="#sfm"><b>▥</b><span>Group 3<strong>SFM</strong></span></a><a href="#scm"><b>⚙</b><span>Group 3<strong>SCM</strong></span></a><a href="#rdm"><b>⚒</b><span>Group 3<strong>RDM</strong></span></a><a href="#elective"><b>◇</b><span>Group 4<strong>Elective</strong></span></a></div></section>
-</main><nav class="bottom"><a class="active" href="#">⌂<small>Home</small></a><a href="#practice">◎<small>Practice</small></a><a href="#test">▣<small>Test</small></a><a href="#analysis">▥<small>Analysis</small></a><a href="#library">▱<small>Library</small></a></nav></div><div id="toast"></div><script src="js/app.js"></script></body></html>
+<section class="hero">
+ <div class="hero-copy"><h1>Your Complete<br>CMA <span>Success Partner</span></h1><p class="hero-tagline">Practice <b>•</b> Revise <b>•</b> Track <b>•</b> Crack</p>
+ <ul><li>Chapter-wise MCQs</li><li>PYQs with Solutions</li><li>Mock Tests (Exam Pattern)</li><li>Syllabus &amp; Study Tracker</li></ul></div>
+ <div class="hero-books" aria-label="CMA Foundation, Intermediate and Final textbooks">
+  <div class="book book-foundation"><strong>CMA</strong><b>Foundation</b><i></i><span>▥ ▥ ▥</span></div>
+  <div class="book book-inter"><strong>CMA</strong><b>Intermediate</b><i></i><span>▥ ▥ ▥ ▥</span></div>
+  <div class="book book-final"><strong>CMA</strong><b>Final</b><i></i><span>↗ ▥ ▥ ▥</span></div>
+ </div>
+</section>
+<section class="feature-strip" id="practice">
+ <a href="#mcq"><b>◎</b><span>MCQ Practice</span></a><a href="#pyq"><b>▤</b><span>PYQ (Past Papers)</span></a><a href="#mock"><b>☑</b><span>Mock Tests</span></a><a href="#material"><b>▣</b><span>Study Material</span></a><a href="#syllabus"><b>▱</b><span>Syllabus</span></a><a href="#tracker"><b>▥</b><span>My Progress</span></a>
+</section>
+<div class="dashboard-grid">
+ <section class="panel courses" id="study">
+  <h2><span>🎓</span> Choose Your CMA Course</h2>
+  <div class="course-list">
+   <a class="course-card foundation" href="#foundation"><span class="course-icon">▣</span><span><small>CMA</small><strong>Foundation</strong></span><b>→</b></a>
+   <a class="course-card intermediate" href="#intermediate"><span class="course-icon">▣</span><span><small>CMA</small><strong>Intermediate</strong></span><b>→</b></a>
+   <a class="course-card final" href="#final"><span class="course-icon">▣</span><span><small>CMA</small><strong>Final</strong></span><b>→</b></a>
+  </div>
+ </section>
+ <section class="exam-card">
+  <div class="exam-title"><span>▢</span><div><small>Next CMA Exam</small><strong>December 2026</strong></div></div>
+  <div class="countdown"><div><b id="days">--</b><small>Days</small></div><div><b id="hours">--</b><small>Hours</small></div><div><b id="mins">--</b><small>Minutes</small></div><div><b id="secs">--</b><small>Seconds</small></div></div>
+ </section>
+ <section class="panel tracker-panel" id="tracker">
+  <div class="panel-heading"><h2><span>◎</span> My Study Tracker</h2><a href="#tracker-details">View Details →</a></div>
+  <div class="tracker-content"><div class="progress-ring"><div><strong>62%</strong><small>Completed</small></div></div>
+   <div class="tracker-detail"><div class="tracker-label"><strong>SFM (Group 3)</strong><span>8 of 13 Chapters</span></div><div class="progress-bar"><i></i></div>
+    <div class="mini-stats"><div><b>▶</b><strong>42</strong><small>Tests Taken</small></div><div><b>▥</b><strong>68%</strong><small>Avg. Score</small></div><div><b>🏆</b><strong>12</strong><small>Mock Tests</small></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="panel quick-tools" id="tools">
+  <h2><span>ϟ</span> Quick Tools</h2><div class="tool-list"><a href="#exam-info"><b>▢</b><span>Exam Info</span></a><a href="#icmai"><b>↗</b><span>ICMAI Links</span></a><a href="#downloads"><b>⇩</b><span>Downloads</span></a><a href="#bookmarks"><b>♧</b><span>Bookmarks</span></a></div>
+ </section>
+</div>
+<section class="cta-banner"><span class="trophy">🏆</span><h2>Practice Smarter, Revise Better,<br>Crack CMA with <strong>CMA Zone</strong></h2><button data-message="Start Practicing">Start Practicing <b>→</b></button><span class="mountain">⚑</span></section>
+</main>
+<nav class="bottom-nav" aria-label="Mobile navigation"><a class="active" href="#"><b>⌂</b><span>Home</span></a><a href="#practice"><b>◎</b><span>Practice</span></a><a href="#study"><b>▣</b><span>Study</span></a><a href="#tracker"><b>▥</b><span>Tracker</span></a><a href="#profile"><b>♙</b><span>Profile</span></a></nav>
+</div><div id="toast" role="status" aria-live="polite"></div><script src="js/app.js"></script>
+</body></html>
